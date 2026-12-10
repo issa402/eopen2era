@@ -1,0 +1,10 @@
+# Supply with: terraform init -backend-config=backend.hcl
+# These are placeholders. Use the approved central backend and never commit the
+# populated backend.hcl file.
+bucket         = "REPLACE-CENTRAL-TERRAFORM-STATE-BUCKET"
+key            = "opengear-lighthouse/prod/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "REPLACE-STATE-LOCK-TABLE"
+encrypt        = true
+kms_key_id     = "REPLACE-STATE-KMS-KEY-ARN"
+role_arn       = "REPLACE-STATE-ACCESS-ROLE-ARN"

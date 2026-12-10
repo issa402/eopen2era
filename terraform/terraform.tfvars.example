@@ -1,0 +1,54 @@
+# Every value below is documentation-only. Replace it through an approved
+# process; never commit the resulting terraform.tfvars file.
+
+target_account_id = "111122223333"
+aws_region        = "us-east-1"
+lighthouse_ami_id = "ami-0123456789abcdef0"
+lighthouse_ami_owner_id = "111122223333"
+lighthouse_marketplace_product_code = "REPLACE-APPROVED-PRODUCT-CODE"
+
+# Obtain written sizing confirmation from Opengear for expected nodes, users,
+# sessions, logging, and retention. Verify the chosen AMI's minimum disk size.
+instance_type           = "m5.xlarge"
+root_volume_size_gib    = 60
+
+# Set exactly one. Never store a private key in Terraform.
+existing_key_name = "opengear-lighthouse-prod"
+# ssh_public_key = "ssh-ed25519 AAAA... approved-public-key-only"
+
+# Obtain non-overlapping allocations from the organization's IPAM owner.
+vpc_cidr           = "10.200.0.0/24"
+public_subnet_cidr = "10.200.0.0/26"
+
+# RFC 5737 addresses below are examples and cannot represent real access paths.
+admin_https_cidrs = ["198.51.100.10/32"]
+admin_ssh_cidrs   = []
+
+# Cellular carrier addresses may be dynamic. A 0.0.0.0/0 rule, if genuinely
+# required for UDP/1194, is a documented Security exception—not a default.
+node_vpn_cidrs = ["198.51.100.0/24"]
+allow_public_node_vpn = false
+
+# TCP/8443 is disabled by default. If enabled here, also enable the alternate
+# enrollment-only API inside Lighthouse and use approved sources.
+enable_enrollment_8443 = false
+node_enrollment_cidrs  = []
+allow_public_enrollment = false
+
+enable_remote_ip_access = false
+remote_ip_access_cidrs  = []
+
+# Optional public DNS. Set both or neither. TLS is configured separately.
+# dns_zone_id = "Z0123456789EXAMPLE"
+# dns_name    = "lighthouse.example.com"
+
+# Optional alarm notification. The recipient must confirm the SNS subscription.
+# alarm_email = "infrastructure-alerts@example.com"
+
+tags = {
+  CostCenter      = "REPLACE"
+  BusinessOwner   = "REPLACE"
+  TechnicalOwner  = "REPLACE"
+  DataClass       = "PrivilegedManagement"
+  ChangeReference = "REPLACE"
+}

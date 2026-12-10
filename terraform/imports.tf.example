@@ -1,0 +1,21 @@
+# Use only when adopting an already-built manual deployment. Copy the required
+# blocks to imports.tf, replace IDs, and make the configuration match the live
+# objects before planning. Never import one object into two Terraform states.
+
+import {
+  to = aws_instance.lighthouse
+  id = "i-REPLACE"
+}
+
+import {
+  to = aws_eip.lighthouse
+  id = "eipalloc-REPLACE"
+}
+
+import {
+  to = aws_security_group.lighthouse
+  id = "sg-REPLACE"
+}
+
+# Import VPC, subnet, and routing resources only if this state is intentionally
+# taking ownership of them. Otherwise represent shared networking as data sources.

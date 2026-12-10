@@ -1,0 +1,31 @@
+# Terraform working data and state
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.plan
+crash.log
+crash.*.log
+
+# Real environment inputs and backend configuration
+terraform/terraform.tfvars
+terraform/*.auto.tfvars
+terraform/backend.hcl
+
+# Credentials and keys
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+!terraform/terraform.tfvars.example
+!terraform/backend.hcl.example
