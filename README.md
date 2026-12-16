@@ -9,6 +9,7 @@ Opengear Lighthouse virtual appliance on AWS.
 
 ## Start here
 
+- Becoming independent with Terraform: [Terraform mastery course](docs/terraform-mastery.md)
 - Preparing for a meeting: [meeting preparation](docs/meeting-prep.md)
 - Learning the architecture: [architecture and traffic flow](docs/architecture-and-traffic-flow.md)
 - Decoding terminology: [AWS and Terraform glossary](docs/aws-and-terraform-glossary.md)
